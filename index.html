@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christmas Countdown</title>
+<meta name="claude:search" content="A live Christmas countdown that shows how many days are left until December 25. The closer Christmas gets, the jollier the scene becomes: more snow, a glowing tree with twinkling lights, presents, a string of bulbs, aurora and a warm red sky. Click or tap for sparkles. Also known as an advent countdown or days-till-Christmas timer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--j:0;--ink:#fff;--gold:#ffd36b;--night:#0b1226;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;background:var(--night);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;margin:0;overflow:hidden;position:relative;background:var(--night);color:var(--ink);font-family:'Fredoka',ui-rounded,'Nunito','Segoe UI',system-ui,sans-serif}
+.world{position:fixed;inset:0;overflow:hidden;filter:saturate(calc(.5 + var(--j)*.5))}
+.sky{position:absolute;inset:0;background:linear-gradient(#0a1030,#16264f 55%,#2a3d68)}
+.warm{position:absolute;inset:0;opacity:var(--j);background:radial-gradient(120% 70% at 50% 100%,rgba(255,120,50,.55),transparent 62%),linear-gradient(rgba(110,10,40,.15),rgba(170,25,45,.5))}
+.aur{position:absolute;left:-20%;width:140%;height:42%;filter:blur(46px);opacity:calc(var(--j)*.55);animation:sway 14s ease-in-out infinite alternate}
+.a1{top:2%;background:linear-gradient(90deg,transparent,#2ee59d,#3aa7ff,transparent)}
+.a2{top:12%;background:linear-gradient(90deg,transparent,#ff5fa2,#9b5de5,transparent);animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:translateX(-8%) skewX(-6deg)}to{transform:translateX(8%) skewX(6deg)}}
+.hill{position:absolute;left:-15%;right:-15%;bottom:-16vh;height:30vh;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(#fff,#cfdcff 70%);box-shadow:0 -10px 60px rgba(255,255,255,.25)}
+.hill::before{content:"";position:absolute;left:-12%;width:62%;top:14%;height:100%;border-radius:50% 50% 0 0/100% 100% 0 0;background:#e9f0ff;opacity:.7}
+.tree{position:absolute;left:50%;bottom:9vh;height:min(38vh,360px);aspect-ratio:300/380;transform:translateX(-50%);overflow:visible;filter:brightness(calc(.7 + var(--j)*.3))}
+.tl{animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.2}}
+.star{transform-box:fill-box;transform-origin:center;animation:starp 2.4s ease-in-out infinite;filter:drop-shadow(0 0 calc(var(--j)*16px) #ffd36b)}
+@keyframes starp{50%{transform:scale(1.18) rotate(8deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.garland{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:60px;z-index:4;pointer-events:none}
+.garland svg{position:absolute;inset:0;width:100%;height:100%;opacity:calc(.3 + var(--j)*.7)}
+.garland path{fill:none;stroke:#0f5a34;stroke-width:4;vector-effect:non-scaling-stroke}
+.garland i{position:absolute;width:10px;height:15px;margin-left:-5px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:tw 1.8s ease-in-out infinite}
+main{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(8px,1.8vh,16px);padding:76px 16px 0}
+h1{margin:0;font:700 clamp(30px,6vmin,54px)/1.05 'Mountains of Christmas','Brush Script MT',cursive;text-shadow:0 0 20px rgba(255,70,80,calc(var(--j)*.9)),0 2px 0 rgba(0,0,0,.3)}
+.mood{padding:4px 14px;border-radius:99px;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.orb{--orb:min(68vw,38vh,320px);position:relative;width:var(--orb);height:var(--orb);display:grid;place-items:center}
+.ring{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 calc(var(--j)*14px) rgba(255,200,110,.8))}
+.ring circle{fill:none}
+.trk{stroke:rgba(255,255,255,.14);stroke-width:10}
+.prog{stroke:url(#rg);stroke-width:10;stroke-linecap:round;transition:stroke-dasharray 1.5s}
+.dots{stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 9;transform-origin:100px 100px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.in{position:relative;width:82%;height:82%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.num{font-weight:600;font-size:calc(var(--orb)*.44);line-height:1;background:linear-gradient(#fff,var(--gold) 80%,#ff9a56);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 calc(var(--j)*22px) rgba(255,180,80,.85));animation:pop calc(3.2s - var(--j)*2s) ease-in-out infinite}
+.num.s3{font-size:calc(var(--orb)*.34)}
+@keyframes pop{50%{transform:translateY(calc(var(--j)*-9px)) scale(calc(1 + var(--j)*.07))}}
+.unit{font-size:clamp(14px,2.4vmin,20px);margin-top:2px}
+.jolly{margin-top:6px;font-size:12px;opacity:.85}
+.clock{display:flex;gap:10px}
+.clock div{min-width:66px;padding:7px 10px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.clock b{display:block;font-size:clamp(20px,3.6vmin,28px);font-weight:600;font-variant-numeric:tabular-nums}
+.clock small{font-size:11px;opacity:.75}
+#msg{margin:0;max-width:30ch;font-size:clamp(14px,2.3vmin,18px);line-height:1.35;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.num,.star,.tl,.dots,.aur,.garland i{animation:none}}
+</style>
+</head>
+<body>
+<div class="world">
+  <div class="sky"></div><div class="warm"></div><div class="aur a1"></div><div class="aur a2"></div>
+  <div class="hill"></div>
+  <svg class="tree" id="tree" viewBox="0 0 300 380" aria-hidden="true"></svg>
+</div>
+<canvas id="fx"></canvas>
+<div class="garland" id="gar"><svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q125 64 250 4Q375 64 500 4Q625 64 750 4Q875 64 1000 4"/></svg></div>
+<main>
+  <h1>Christmas Countdown</h1>
+  <div class="mood" id="mood"></div>
+  <div class="orb" role="img" aria-label="Days until Christmas">
+    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4757"/><stop offset=".55" stop-color="#ffd36b"/><stop offset="1" stop-color="#2ed573"/></linearGradient></defs>
+      <circle class="dots" cx="100" cy="100" r="96"/>
+      <circle class="trk" cx="100" cy="100" r="86"/>
+      <circle class="prog" id="prog" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/>
+    </svg>
+    <div class="in"><div class="num" id="num">0</div><div class="unit" id="unit">days to go</div><div class="jolly">Jolly meter <b id="jp">0%</b></div></div>
+  </div>
+  <div class="clock"><div><b id="hh">00</b><small>hours</small></div><div><b id="mm">00</b><small>minutes</small></div><div><b id="ss">00</b><small>seconds</small></div></div>
+  <p id="msg"></p>
+</main>
+<script>
+(function(){
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',root=document.documentElement;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pad=n=>String(n).padStart(2,'0');
+function E(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const COL=['#ff4757','#ffd36b','#2ed573','#4dabff','#ff7ac6'];
+const STAGES=[
+ [0,'It’s Christmas!','Merry Christmas! Go hug someone you love.'],
+ [1,'Tomorrow!','Santa’s sleigh is warming up. Leave out the cookies.'],
+ [7,'Almost here','Santa’s packing the sleigh. Lights on, cookies out!'],
+ [30,'Twinkling','The lights are going up and the whole world is getting cozy.'],
+ [80,'Warming up','First flurries, hot cocoa weather. Christmas is on its way.'],
+ [Infinity,'Sleepy','Christmas is a long way off. The tree is still dreaming.']];
+let D=-1,X=false,J=0;
+
+function calc(){
+  const n=new Date(),y=n.getFullYear();let x=new Date(y,11,25);
+  const isX=n>=x&&n<new Date(y,11,26);
+  if(n>=new Date(y,11,26))x=new Date(y+1,11,25);
+  const ms=isX?0:x-n;
+  return{d:isX?0:Math.ceil(ms/864e5),ms,isX};
+}
+
+function drawTree(){
+  const svg=$('#tree');svg.innerHTML='';const r=rng(2026);
+  const defs=E('defs',{},svg);
+  const g1=E('linearGradient',{id:'tg',x1:0,y1:0,x2:0,y2:1},defs);
+  E('stop',{offset:0,'stop-color':'#2fae63'},g1);E('stop',{offset:1,'stop-color':'#0b4a2a'},g1);
+  const g2=E('linearGradient',{id:'sg',x1:0,y1:0,x2:0,y2:1},defs);
+  E('stop',{offset:0,'stop-color':'#fff6c2'},g2);E('stop',{offset:1,'stop-color':'#ffb703'},g2);
+  E('ellipse',{cx:150,cy:372,rx:135,ry:8,fill:'rgba(30,50,110,.28)'},svg);
+  E('rect',{x:134,y:322,width:32,height:42,rx:3,fill:'#6b4423'},svg);
+  const T=[[40,130,55],[85,190,80],[135,255,105],[190,325,130]];
+  [...T].reverse().forEach(([a,b,h])=>{
+    E('path',{d:`M150 ${a}L${150+h} ${b}Q150 ${b+18} ${150-h} ${b}Z`,fill:'url(#tg)'},svg);
+    E('path',{d:`M${150-h+4} ${b+1}Q150 ${b+19} ${150+h-4} ${b+1}`,fill:'none',stroke:'#fff',opacity:.85,'stroke-width':3,'stroke-linecap':'round','stroke-dasharray':'14 6 4 6'},svg);
+  });
+  const pt=()=>{const i=r()<.1?0:r()<.33?1:r()<.6?2:3,[a,b,h]=T[i],y=a+14+r()*(b-a-20),m=h*((y-a)/(b-a))*.86;return[150+(r()*2-1)*m,y]};
+  const nO=Math.round(J*12),nL=Math.round(J*48);
+  for(let i=0;i<nO;i++){const[x,y]=pt(),c=['#e63946','#ffd36b','#3a86ff'][i%3];
+    E('circle',{cx:x,cy:y,r:6.5,fill:c},svg);E('circle',{cx:x-2,cy:y-2,r:1.8,fill:'#fff',opacity:.8},svg)}
+  for(let i=0;i<nL;i++){const[x,y]=pt(),c=COL[i%5],g=E('g',{class:'tl'},svg);
+    g.style.animationDuration=(1+r()*1.4)+'s';g.style.animationDelay='-'+(r()*2)+'s';
+    E('circle',{cx:x,cy:y,r:7,fill:c,opacity:.3},g);E('circle',{cx:x,cy:y,r:3.2,fill:c},g)}
+  const P=[[52,40,30,'#e63946','#ffd36b'],[212,44,36,'#3a86ff','#fff'],[96,32,22,'#2ecc71','#ff4757'],[176,34,26,'#ffbe0b','#e63946'],[20,30,22,'#9b5de5','#ffd36b'],[250,30,24,'#ff6b9d','#fff']];
+  P.slice(0,Math.floor(J*6)).forEach(([x,w,h,c,rb])=>{const y=379-h;
+    E('rect',{x,y,width:w,height:h,rx:2,fill:c},svg);E('rect',{x:x+w/2-3,y,width:6,height:h,fill:rb},svg);
+    E('circle',{cx:x+w/2-5,cy:y-3,r:4.5,fill:rb},svg);E('circle',{cx:x+w/2+5,cy:y-3,r:4.5,fill:rb},svg)});
+  let d='';for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?8:20;d+=(i?'L':'M')+(150+Math.cos(a)*rr).toFixed(1)+' '+(34+Math.sin(a)*rr).toFixed(1)}
+  E('path',{d:d+'Z',fill:'url(#sg)',class:'star'},svg);
+}
+
+function drawGarland(){
+  const g=$('#gar');g.querySelectorAll('i').forEach(e=>e.remove());
+  const n=Math.round(J*30);
+  for(let i=0;i<n;i++){
+    const u=(i+.5)/n*4,t=u-Math.floor(u),y=4*((1-t)**2+t*t)+128*t*(1-t),b=document.createElement('i');
+    b.style.cssText=`left:${u*25}%;top:${y}px;--c:${COL[i%5]};animation-delay:-${(i*.37)%2}s`;g.appendChild(b);
+  }
+}
+
+function setup(c){
+  D=c.d;X=c.isX;J=X?1:Math.max(0,Math.min(1,1-D/80));
+  root.style.setProperty('--j',J.toFixed(3));
+  const st=STAGES.find(s=>D<=s[0]);
+  $('#num').textContent=D;$('#num').classList.toggle('s3',D>=100);
+  $('#unit').textContent=X?'it’s today!':(D===1?'day to go':'days to go');
+  $('#jp').textContent=Math.round(J*100)+'%';
+  $('#prog').setAttribute('stroke-dasharray',(J*100)+' 100');
+  $('#mood').textContent=st[1];$('#msg').textContent=st[2];
+  drawTree();drawGarland();
+}
+
+function tick(){
+  const c=calc();if(c.d!==D||c.isX!==X)setup(c);
+  const s=Math.floor(c.ms/1000);
+  $('#hh').textContent=pad(Math.floor(s/3600));$('#mm').textContent=pad(Math.floor(s%3600/60));$('#ss').textContent=pad(s%60);
+}
+
+/* snow, stars, sparkles, confetti */
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H;
+function size(){const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',size);size();
+const flakes=[],sparks=[],stars=Array.from({length:70},()=>({x:Math.random(),y:Math.random()*.6,r:Math.random()*1.4+.3,p:Math.random()*6.3}));
+const flake=top=>({x:Math.random()*W,y:top?-8:Math.random()*H,r:1+Math.random()*3,v:.4+Math.random()*1.1,p:Math.random()*6.3,s:.4+Math.random()});
+function burst(x,y,n=26){for(let i=0;i<n;i++){const a=Math.random()*6.3,v=1+Math.random()*4;sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,l:1,c:COL[i%5],s:2+Math.random()*2.5,g:.06})}}
+addEventListener('pointerdown',e=>burst(e.clientX,e.clientY));
+function frame(t){
+  cx.clearRect(0,0,W,H);
+  stars.forEach(s=>{cx.globalAlpha=(.25+.75*Math.abs(Math.sin(t/900+s.p)))*(1-J*.45);cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,6.3);cx.fill()});
+  const want=Math.round(30+J*270),sp=(RM?.3:1)*(.7+J*.8);
+  while(flakes.length<want)flakes.push(flake(false));
+  flakes.length=Math.min(flakes.length,want);
+  cx.fillStyle='#fff';
+  flakes.forEach(f=>{f.y+=f.v*sp;f.x+=Math.sin(t/1200+f.p)*.4*f.s;
+    if(f.y>H+8){f.y=-8;f.x=Math.random()*W}
+    cx.globalAlpha=.45+f.r/6;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.3);cx.fill()});
+  if(!RM){
+    if(J>.5&&Math.random()<J*.12)burst(Math.random()*W,Math.random()*H*.7,1);
+    if(X&&Math.random()<.5)sparks.push({x:Math.random()*W,y:-6,vx:Math.random()*2-1,vy:2+Math.random()*2,l:3,c:COL[Math.random()*5|0],s:4+Math.random()*4,g:.01,rect:1});
+  }
+  cx.globalCompositeOperation='lighter';
+  for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l-=p.rect?.004:.016;
+    if(p.l<=0||p.y>H+10){sparks.splice(i,1);continue}
+    cx.globalAlpha=Math.min(1,p.l);cx.fillStyle=p.c;
+    if(p.rect)cx.fillRect(p.x,p.y,p.s,p.s*.6);else{cx.beginPath();cx.arc(p.x,p.y,p.s,0,6.3);cx.fill()}}
+  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+setup(calc());tick();setInterval(tick,1000);requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
